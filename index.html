@@ -769,7 +769,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 <style id="nd-address-save-yellow-final">
-/* BOTÃO SALVAR ENDEREÇO — PRETO + AMARELO */
+/* BOTÃO CONFERIR ENDEREÇO — PRETO + AMARELO */
 #nd26SaveAddress.nd26-save, .nd26-save#nd26SaveAddress {
   background: #FFD21A !important;
   color: #000 !important;
@@ -9508,8 +9508,8 @@ function buildTopAddress(){
   <div class="nd26-top-inner">
    <div>
     <div class="nd26-kicker">⚡ ESSA PARTE É MUITO IMPORTANTE PARA SEU PEDIDO</div>
-    <div class="nd26-title">Coloque seu <strong>ENDEREÇO</strong> ou selecione <strong>RETIRADA NA LOJA</strong></div>
-    <div class="nd26-sub">Escolha uma única vez aqui no topo. A taxa de delivery será calculada automaticamente.</div>
+    <div class="nd26-title">Vamos confirmar seu <strong>ENDEREÇO</strong></div>
+    <div class="nd26-sub">1. Escolha sua rua  ·  2. Digite o número  ·  3. Confira o endereço e a taxa antes de salvar.</div>
    </div>
   </div>
   <div class="nd26-mode-row">
@@ -9524,7 +9524,7 @@ function buildTopAddress(){
     <input id="ndTopComplement" class="nd26-input nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço">
     <div class="nd-complement-inline"><strong>Não tem complemento?</strong> Pode deixar em branco.</div>
    </div>
-   <button type="button" class="nd26-save" id="nd26SaveAddress">SALVAR ENDEREÇO</button>
+   <button type="button" class="nd26-save" id="nd26SaveAddress">CONFERIR ENDEREÇO</button>
   </div>
   <div class="nd26-pickup-note" id="nd26PickupNote">🏪 <strong>Retirada selecionada.</strong> Sem taxa de entrega. Seu endereço não será solicitado.</div>
   <div class="nd26-status"><span id="nd26CurrentStatus">Nenhum endereço selecionado.</span><button type="button" id="nd26ClearAddress">TROCAR</button></div>`;
@@ -10060,11 +10060,11 @@ function build(){
  var g=document.createElement('div');g.id='ndFirstVisitGate';
  g.innerHTML='<div class="nd-first-gate-box" role="dialog" aria-modal="true" aria-labelledby="ndFirstTitle">'+
  '<div class="nd-first-kicker">⚡ ESSA PARTE É MUITO IMPORTANTE PARA SEU PEDIDO</div>'+ 
- '<div class="nd-first-title" id="ndFirstTitle">Coloque seu <strong>ENDEREÇO</strong> ou selecione <strong>RETIRADA NA LOJA</strong></div>'+ 
- '<div class="nd-first-sub">Escolha uma única vez aqui no topo. A taxa de delivery será calculada automaticamente. <strong>Se mora em apartamento, condomínio ou casa dos fundos, informe o complemento.</strong></div>'+ 
+ '<div class="nd-first-title" id="ndFirstTitle">Vamos confirmar seu <strong>ENDEREÇO</strong></div>'+ 
+ '<div class="nd-first-sub">1. Escolha sua rua  ·  2. Digite o número  ·  3. Confira o endereço e a taxa antes de salvar. <strong>Se mora em apartamento, condomínio ou casa dos fundos, informe o complemento.</strong></div>'+ 
  '<div class="nd-first-modes"><button type="button" class="nd-first-mode active" id="ndFirstDelivery">🛵 DELIVERY</button><button type="button" class="nd-first-mode" id="ndFirstPickup">🏪 RETIRADA NA LOJA</button></div>'+ 
  '<div class="nd-first-fields" id="ndFirstFields"><input id="ndFirstStreet" type="text" autocomplete="off" placeholder="🔎 Comece pelo nome da rua (ex.: Bananeiras)" aria-label="Rua"><input id="ndFirstNumber" type="text" inputmode="numeric" placeholder="Número" aria-label="Número"><div class="nd-first-complement-wrap"><div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Tem apto, bloco, casa dos fundos, condomínio ou alguma referência? Coloque aqui para o entregador encontrar você.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div><input id="ndFirstComplement" class="nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço"><div class="nd-complement-inline"><strong>Não tem?</strong> Pode deixar em branco.</div></div></div>'+ 
- '<button type="button" class="nd-first-save" id="ndFirstSave">SALVAR ENDEREÇO</button>'+ 
+ '<button type="button" class="nd-first-save" id="ndFirstSave">CONFERIR ENDEREÇO</button>'+ 
  '<div class="nd-first-pickup" id="ndFirstPickupNote">🏪 <strong>Retirada na loja</strong><br>Sem taxa de entrega. Seu endereço não será solicitado.</div>'+ 
  '<div class="nd-first-status" id="ndFirstStatus"></div></div>';
  document.body.appendChild(g);
@@ -11827,7 +11827,7 @@ function initEnderecoSemErro(){
       '<div class="nd-ah-step"><span class="nd-ah-num">1</span><span><b>Comece digitando o nome da rua.</b><br>Ex.: Bananeiras</span></div>'+
       '<div class="nd-ah-step"><span class="nd-ah-num">2</span><span><b>Escolha sua rua na lista.</b><br>Se aparecer mais de uma, confira o nome.</span></div>'+
       '<div class="nd-ah-step"><span class="nd-ah-num">3</span><span><b>Digite o número da casa</b> no campo seguinte.</span></div>'+
-      '<div class="nd-ah-step"><span class="nd-ah-num">4</span><span><b>Se precisar, informe o complemento</b> e toque em “SALVAR ENDEREÇO”.</span></div>';
+      '<div class="nd-ah-step"><span class="nd-ah-num">4</span><span><b>Se precisar, informe o complemento</b> e toque em “CONFERIR ENDEREÇO”.</span></div>';
     const mode=box.querySelector('.nd26-mode-row');
     if(mode) mode.after(guide); else if(sub) sub.after(guide);
   }
@@ -11966,7 +11966,7 @@ else boot();
   if(!street||!list||!number||!save)return;
   if(!box.querySelector('.nd28-tip')){
    const tip=document.createElement('div');tip.className='nd28-tip';
-   tip.innerHTML='<b>📍 SEU ENDEREÇO EM 3 PASSOS</b><br><b>1.</b> Digite parte do nome da rua (ex.: <b>Bananeiras</b>).<br><b>2.</b> Toque no nome correto que aparecer na lista.<br><b>3.</b> Informe o número e, se houver, o complemento. Depois toque em <b>SALVAR ENDEREÇO</b>.';
+   tip.innerHTML='<b>📍 SEU ENDEREÇO EM 3 PASSOS</b><br><b>1.</b> Digite parte do nome da rua (ex.: <b>Bananeiras</b>).<br><b>2.</b> Toque no nome correto que aparecer na lista.<br><b>3.</b> Informe o número e, se houver, o complemento. Depois toque em <b>CONFERIR ENDEREÇO</b>.';
    const mode=box.querySelector('.nd26-mode-row'); if(mode)mode.insertAdjacentElement('afterend',tip);else box.prepend(tip);
   }
   let saved=box.querySelector('.nd28-saved'); if(!saved){saved=document.createElement('div');saved.className='nd28-saved';save.insertAdjacentElement('afterend',saved)}
@@ -12028,6 +12028,81 @@ else boot();
 #ndTopAddress #ndTopNumber{min-height:58px;font-size:18px!important}
 #ndTopAddress #ndTopComplement{min-height:52px}
 </style>
+
+
+<style id="nd-address-confirmation-modal-style">
+#ndAddressConfirmOverlay{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
+#ndAddressConfirmOverlay.show{display:flex}
+#ndAddressConfirmCard{width:min(460px,100%);background:linear-gradient(145deg,#171717,#090909);color:#fff;border:1px solid rgba(255,210,0,.7);border-radius:20px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.6);font-family:inherit}
+#ndAddressConfirmCard h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+#ndAddressConfirmCard p{font-size:14px;line-height:1.5;color:#ddd;margin:0 0 14px}
+#ndAddressConfirmSummary{border:1px solid rgba(255,255,255,.15);background:#222;border-radius:13px;padding:14px;margin:12px 0 16px;line-height:1.6;overflow-wrap:anywhere}
+#ndAddressConfirmFee{font-size:19px;font-weight:900;color:#ffdf00;margin-top:7px}
+.ndAddressConfirmBtn{width:100%;min-height:50px;border:0;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;margin-top:9px;padding:12px}
+#ndAddressConfirmYes{background:#ffdf00;color:#111}
+#ndAddressConfirmEdit{background:#2a2a2a;color:#fff;border:1px solid #555}
+</style>
+<div id="ndAddressConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="ndAddressConfirmTitle">
+ <div id="ndAddressConfirmCard">
+  <h2 id="ndAddressConfirmTitle">📍 Seu endereço está correto?</h2>
+  <p>Confira os dados e a taxa de entrega antes de confirmar.</p>
+  <div id="ndAddressConfirmSummary"></div>
+  <button type="button" class="ndAddressConfirmBtn" id="ndAddressConfirmYes">SIM, CONFIRMAR ENDEREÇO</button>
+  <button type="button" class="ndAddressConfirmBtn" id="ndAddressConfirmEdit">VOLTAR E CORRIGIR</button>
+ </div>
+</div>
+<script id="nd-address-confirmation-modal-js">
+(function(){
+ 'use strict';
+ const $=s=>document.querySelector(s);
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').toUpperCase().trim();
+ const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function taxMap(){try{if(typeof taxas!=='undefined'&&taxas)return taxas;}catch(e){}return window.taxas||{};}
+ function findStreet(v){return Object.keys(taxMap()).find(k=>norm(k)===norm(v)&&!['BALCAO','RETIRADA','IFOOD','99FOOD'].includes(norm(k)))||'';}
+ function feeFor(street){const t=taxMap();const key=findStreet(street);return key?Number(t[key])||0:0;}
+ function money(v){return (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+ function persist(type,s,n,c){
+   const values={tipo:type,rua:s||'',numero:n||'',complemento:c||''};
+   Object.keys(values).forEach(k=>{try{localStorage.setItem('nd26_'+k,values[k]);localStorage.setItem('nd17_'+k,values[k]);}catch(e){}});
+   try{if(typeof window.syncCheckoutAddr==='function')window.syncCheckoutAddr();}catch(e){}
+   try{if(typeof window.addressSummary==='function')window.addressSummary();}catch(e){}
+   const status=$('#nd26CurrentStatus');
+   if(status)status.innerHTML=type==='RETIRADA'?'<strong>🏪 Retirada selecionada</strong>':'<strong>'+esc(s)+', Nº '+esc(n)+'</strong>'+(c?'<br><span>📍 '+esc(c)+'</span>':'')+'<br><span>Taxa: '+money(feeFor(s))+'</span>';
+   window.dispatchEvent(new CustomEvent('nd:addressSaved',{detail:{type:type,street:s,number:n,complemento:c}}));
+   window.dispatchEvent(new CustomEvent('ndburgs:endereco-salvo',{detail:values}));
+ }
+ function init(){
+  const save=$('#nd26SaveAddress'),street=$('#ndTopStreet'),num=$('#ndTopNumber'),comp=$('#ndTopComplement'),overlay=$('#ndAddressConfirmOverlay');
+  if(!save||!street||!num||!overlay||save.dataset.ndConfirmUX==='1')return;
+  save.dataset.ndConfirmUX='1';
+  const summary=$('#ndAddressConfirmSummary');
+  function close(){overlay.classList.remove('show');}
+  function open(){
+   const s=findStreet(street.value),n=num.value.trim(),c=(comp?.value||'').trim();
+   if(!s){alert('Digite o nome da rua e escolha uma opção da lista.');street.focus();return;}
+   if(!n){alert('Informe o número da residência.');num.focus();return;}
+   street.value=s;street.dataset.valid='1';
+   summary.innerHTML='<div><strong>Rua e número</strong><br>'+esc(s)+', Nº '+esc(n)+'</div>'+(c?'<div style="margin-top:8px"><strong>Complemento</strong><br>'+esc(c)+'</div>':'')+'<div id="ndAddressConfirmFee">Taxa de entrega: '+money(feeFor(s))+'</div>';
+   overlay.classList.add('show');
+  }
+  // Intercepta o botão antes dos scripts antigos gravarem sem confirmação.
+  save.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();open();},true);
+  $('#ndAddressConfirmYes').addEventListener('click',function(){
+   const s=findStreet(street.value),n=num.value.trim(),c=(comp?.value||'').trim();
+   if(!s||!n){close();alert('Confira novamente a rua e o número.');return;}
+   persist('ENTREGA',s,n,c);street.value=s;street.dataset.valid='1';
+   const saved=$('#ndTopAddress .nd28-saved');
+   if(saved){saved.innerHTML='✅ <b>ENDEREÇO CONFIRMADO!</b><br>'+esc(s)+', Nº '+esc(n)+(c?'<br>Complemento: '+esc(c):'')+'<br>Taxa de entrega: '+money(feeFor(s));saved.classList.add('show');}
+   close();
+  });
+  $('#ndAddressConfirmEdit').addEventListener('click',function(){close();street.focus();});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ let tries=0;const timer=setInterval(function(){init();if($('#nd26SaveAddress')?.dataset.ndConfirmUX==='1'||++tries>50)clearInterval(timer);},250);
+})();
+</script>
 
 </body>
 </html>
