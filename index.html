@@ -2162,6 +2162,7 @@ const taxas = {
 "RUA DOUTOR ANTÔNIO BASTOS":7,
 "RUA ENGENHEIRO LEON PSANQUEVICH":7,
 "RUA EUCALIPTO":7,
+"RUA ÉRICO VERISSIMO":7,
 "RUA FLAMBOYANT":7,
 "RUA FLAMINGO":7,
 "RUA ERIVELTON MARTINS":7,
@@ -9516,7 +9517,7 @@ function buildTopAddress(){
    <button type="button" class="nd26-mode" id="nd26PickupMode">🏪 RETIRADA NA LOJA</button>
   </div>
   <div class="nd26-fields" id="nd26DeliveryFields">
-   <div class="nd26-field-wrap"><input id="ndTopStreet" class="nd26-input" type="search" autocomplete="off" placeholder="🔎 Digite sua rua" aria-label="Rua"><div id="ndTopStreetList" class="nd26-list"></div></div>
+   <div class="nd26-field-wrap"><input id="ndTopStreet" class="nd26-input" type="search" autocomplete="off" placeholder="🔎 Comece pelo nome da rua (ex.: Bananeiras)" aria-label="Rua"><div id="ndTopStreetList" class="nd26-list"></div></div>
    <input id="ndTopNumber" class="nd26-input" type="text" inputmode="numeric" placeholder="Número" aria-label="Número">
    <div class="nd26-complement-wrap">
     <div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Ajude o entregador a encontrar você: apartamento, bloco, casa dos fundos, condomínio ou referência.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div>
@@ -10062,7 +10063,7 @@ function build(){
  '<div class="nd-first-title" id="ndFirstTitle">Coloque seu <strong>ENDEREÇO</strong> ou selecione <strong>RETIRADA NA LOJA</strong></div>'+ 
  '<div class="nd-first-sub">Escolha uma única vez aqui no topo. A taxa de delivery será calculada automaticamente. <strong>Se mora em apartamento, condomínio ou casa dos fundos, informe o complemento.</strong></div>'+ 
  '<div class="nd-first-modes"><button type="button" class="nd-first-mode active" id="ndFirstDelivery">🛵 DELIVERY</button><button type="button" class="nd-first-mode" id="ndFirstPickup">🏪 RETIRADA NA LOJA</button></div>'+ 
- '<div class="nd-first-fields" id="ndFirstFields"><input id="ndFirstStreet" type="text" autocomplete="off" placeholder="🔎 Digite sua rua" aria-label="Rua"><input id="ndFirstNumber" type="text" inputmode="numeric" placeholder="Número" aria-label="Número"><div class="nd-first-complement-wrap"><div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Tem apto, bloco, casa dos fundos, condomínio ou alguma referência? Coloque aqui para o entregador encontrar você.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div><input id="ndFirstComplement" class="nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço"><div class="nd-complement-inline"><strong>Não tem?</strong> Pode deixar em branco.</div></div></div>'+ 
+ '<div class="nd-first-fields" id="ndFirstFields"><input id="ndFirstStreet" type="text" autocomplete="off" placeholder="🔎 Comece pelo nome da rua (ex.: Bananeiras)" aria-label="Rua"><input id="ndFirstNumber" type="text" inputmode="numeric" placeholder="Número" aria-label="Número"><div class="nd-first-complement-wrap"><div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Tem apto, bloco, casa dos fundos, condomínio ou alguma referência? Coloque aqui para o entregador encontrar você.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div><input id="ndFirstComplement" class="nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço"><div class="nd-complement-inline"><strong>Não tem?</strong> Pode deixar em branco.</div></div></div>'+ 
  '<button type="button" class="nd-first-save" id="ndFirstSave">SALVAR ENDEREÇO</button>'+ 
  '<div class="nd-first-pickup" id="ndFirstPickupNote">🏪 <strong>Retirada na loja</strong><br>Sem taxa de entrega. Seu endereço não será solicitado.</div>'+ 
  '<div class="nd-first-status" id="ndFirstStatus"></div></div>';
@@ -11815,18 +11816,18 @@ function initEnderecoSemErro(){
   if(!street||!list||!number||!save) return;
 
   /* Troca a orientação genérica por uma instrução impossível de confundir. */
-  if(title) title.innerHTML='📍 PRIMEIRO, ESCOLHA SUA <strong>RUA</strong>';
-  if(sub) sub.textContent='Não digite o endereço inteiro aqui. Primeiro escolha sua rua na lista que aparecerá abaixo.';
+  if(title) title.innerHTML='📍 VAMOS COLOCAR SEU <strong>ENDEREÇO</strong>';
+  if(sub) sub.textContent='É rapidinho: procure sua rua, escolha a opção correta e depois informe o número da casa.';
 
   if(!box.querySelector('.nd-address-howto')){
     const guide=document.createElement('div');
     guide.className='nd-address-howto';
     guide.innerHTML=
-      '<span class="nd-ah-title">⚠️ FAÇA ASSIM PARA O PEDIDO DAR CERTO</span>'+
-      '<div class="nd-ah-step"><span class="nd-ah-num">1</span><span><b>Digite somente o nome da rua.</b><br>Ex.: “Bananeiras”</span></div>'+
-      '<div class="nd-ah-step"><span class="nd-ah-num">2</span><span><b>Toque na rua que aparecer na lista.</b><br>Ela ficará marcada como selecionada.</span></div>'+
-      '<div class="nd-ah-step"><span class="nd-ah-num">3</span><span><b>Depois coloque o número</b> no campo “Número”.</span></div>'+
-      '<span class="nd-ah-warning">🚫 NÃO coloque rua + número juntos no campo da rua.</span>';
+      '<span class="nd-ah-title">COMO PREENCHER</span>'+
+      '<div class="nd-ah-step"><span class="nd-ah-num">1</span><span><b>Comece digitando o nome da rua.</b><br>Ex.: Bananeiras</span></div>'+
+      '<div class="nd-ah-step"><span class="nd-ah-num">2</span><span><b>Escolha sua rua na lista.</b><br>Se aparecer mais de uma, confira o nome.</span></div>'+
+      '<div class="nd-ah-step"><span class="nd-ah-num">3</span><span><b>Digite o número da casa</b> no campo seguinte.</span></div>'+
+      '<div class="nd-ah-step"><span class="nd-ah-num">4</span><span><b>Se precisar, informe o complemento</b> e toque em “SALVAR ENDEREÇO”.</span></div>';
     const mode=box.querySelector('.nd26-mode-row');
     if(mode) mode.after(guide); else if(sub) sub.after(guide);
   }
@@ -11847,7 +11848,7 @@ function initEnderecoSemErro(){
   }
 
   function hasValidSelection(){
-    const taxesObj=(typeof window.taxas!=='undefined')?window.taxas:{};
+    const taxesObj=(typeof taxas!=='undefined')?taxas:((typeof window.taxas!=='undefined')?window.taxas:{});
     const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').toUpperCase().trim();
     const found=Object.keys(taxesObj).find(k=>!['BALCAO','RETIRADA','IFOOD','99FOOD'].includes(k)&&norm(k)===norm(street.value));
     return !!found && street.dataset.valid==='1';
@@ -11965,11 +11966,11 @@ else boot();
   if(!street||!list||!number||!save)return;
   if(!box.querySelector('.nd28-tip')){
    const tip=document.createElement('div');tip.className='nd28-tip';
-   tip.innerHTML='<b>📍 COMO INFORMAR SEU ENDEREÇO</b><br>1. Digite o nome da rua (ex.: Bananeiras).<br>2. Toque na rua que aparecer na lista.<br>3. Digite o número da casa e, se tiver, o complemento.<br>4. Aperte <b>SALVAR ENDEREÇO</b>.';
+   tip.innerHTML='<b>📍 SEU ENDEREÇO EM 3 PASSOS</b><br><b>1.</b> Digite parte do nome da rua (ex.: <b>Bananeiras</b>).<br><b>2.</b> Toque no nome correto que aparecer na lista.<br><b>3.</b> Informe o número e, se houver, o complemento. Depois toque em <b>SALVAR ENDEREÇO</b>.';
    const mode=box.querySelector('.nd26-mode-row'); if(mode)mode.insertAdjacentElement('afterend',tip);else box.prepend(tip);
   }
   let saved=box.querySelector('.nd28-saved'); if(!saved){saved=document.createElement('div');saved.className='nd28-saved';save.insertAdjacentElement('afterend',saved)}
-  function taxObj(){return window.taxas||{} }
+  function taxObj(){try{return (typeof taxas!=='undefined')?taxas:(window.taxas||{});}catch(e){return window.taxas||{};} }
   function findStreet(v){return Object.keys(taxObj()).find(k=>!['BALCAO','RETIRADA','IFOOD','99FOOD'].includes(norm(k))&&norm(k)===norm(v))||''}
   function persist(type,s,n,c){
    const values={tipo:type,rua:s||'',numero:n||'',complemento:c||''};
@@ -12013,6 +12014,20 @@ else boot();
  let attempts=0;const timer=setInterval(()=>{boot();if($('#ndTopAddress')||++attempts>40)clearInterval(timer)},250);
 })();
 </script>
+
+
+<style id="nd-address-simple-ux">
+#ndTopAddress .nd26-title{line-height:1.25}
+#ndTopAddress .nd26-sub{font-size:14px;line-height:1.5}
+#ndTopAddress #ndTopStreet{min-height:58px;font-size:17px!important}
+#ndTopAddress #ndTopStreet::placeholder{font-size:14px;opacity:.9}
+#ndTopAddress .nd26-option{min-height:54px;border-bottom:1px solid rgba(255,255,255,.12)}
+#ndTopAddress .nd-address-howto{margin:10px 0;padding:12px;border-radius:12px}
+#ndTopAddress .nd-address-selected-badge{line-height:1.4}
+#ndTopAddress .nd-address-error{line-height:1.45}
+#ndTopAddress #ndTopNumber{min-height:58px;font-size:18px!important}
+#ndTopAddress #ndTopComplement{min-height:52px}
+</style>
 
 </body>
 </html>
