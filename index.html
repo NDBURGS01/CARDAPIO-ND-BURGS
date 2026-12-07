@@ -1,5 +1,7 @@
 <html lang="pt-BR">
 <head>
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+
 <!-- ND BURGS: controle de versão + proteção contra layout antigo no primeiro paint -->
 <meta name="nd-site-version" content="20261207-R48-ENDERECO-RAPIDO">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -831,6 +833,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:760px){.nd20-best-grid{grid-template-columns:1fr!important}.nd20-best-card{grid-template-columns:82px minmax(0,1fr)!important}.nd20-best-card img{width:82px!important;height:82px!important}.nd20-best-add{min-height:42px!important;font-size:12px!important}}
 @media(max-width:430px){#modalCarrinho .btn-continuar-comprando,#modalCarrinho .btn-finalizar-pedido{min-height:62px!important;font-size:14px!important}.nd20-best-card{grid-template-columns:76px minmax(0,1fr)!important}.nd20-best-card img{width:76px!important;height:76px!important}}
 </style>
+<!-- ND BURGS R53: otimização segura de carregamento de imagens -->
 </head>
 
 <body>
@@ -847,7 +850,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <header>
 
-<img class="logo" src="https://i.ibb.co/5gsVbBcb/corretooo.jpg" alt="ND BURGS">
+<img class="logo" src="https://i.ibb.co/5gsVbBcb/corretooo.jpg" alt="ND BURGS" decoding="async" fetchpriority="high">
 
 
 </header>
@@ -885,7 +888,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       src="https://i.ibb.co/nMmfSSt1/Chat-GPT-Image-28-de-jul-de-2026-22-33-11.png"
       alt="Hambúrguer ND BURGS"
       class="nd-v4-art-burger"
-    >
+     decoding="async">
     <div class="nd-v4-art-price">PEÇA<br><strong>AGORA</strong></div>
   </div>
 </section>
@@ -1226,7 +1229,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="produtos">
 
 <div class="produto">
-<img src="https://i.ibb.co/LmV4Cdb/SALGADOS.png" alt="SALGADOS" border="0">
+<img src="https://i.ibb.co/LmV4Cdb/SALGADOS.png" alt="SALGADOS" border="0" decoding="async" loading="lazy">
 
 <h3>SABORES PASTÉIS SALGADOS</h3>
 
@@ -1240,7 +1243,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/4ZCMmN6H/DOCES.png" alt="DOCES" border="0">
+<img src="https://i.ibb.co/4ZCMmN6H/DOCES.png" alt="DOCES" border="0" decoding="async" loading="lazy">
 
 <h3>SABORES PASTÉIS DOCES</h3>
 
@@ -1265,7 +1268,7 @@ ESCOLHER SABOR
 <div class="produtos">
 
 <div class="produto">
-<img src="https://i.ibb.co/HDWf90yr/MONTE-O-SEU.png" alt="MONTE O SEU" border="0">
+<img src="https://i.ibb.co/HDWf90yr/MONTE-O-SEU.png" alt="MONTE O SEU" border="0" decoding="async" loading="lazy">
 <h3>MONTE O SEU AÇAI</h3>
 <p>Escolha o tamanho e seus acompanhamentos.</p>
 <div class="preco">A partir de R$ 11,90</div>
@@ -1274,7 +1277,7 @@ ESCOLHER SABOR
 
 
 <div class="produto">
-<img src="https://i.ibb.co/wFwgfTBf/TRUFADO-TOP1.png" alt="TRUFADO TOP1" border="0">
+<img src="https://i.ibb.co/wFwgfTBf/TRUFADO-TOP1.png" alt="TRUFADO TOP1" border="0" decoding="async" loading="lazy">
 <h3>AÇAÍ TRUFFADO</h3>
 <p>Açaí truffado especial.</p>
 <div class="preco">A partir de R$ 26,00</div>
@@ -1282,7 +1285,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/sdVbmT9n/TENTA-O-DE-MORANGO.jpg" alt="TENTAÇÃO DE MORANGO" border="0">
+<img src="https://i.ibb.co/sdVbmT9n/TENTA-O-DE-MORANGO.jpg" alt="TENTAÇÃO DE MORANGO" border="0" decoding="async" loading="lazy">
 <h3>TENTAÇÃO DE MORANGO</h3>
 <p>Açaí com combinação especial de morango.</p>
 <div class="preco">A partir de R$ 18,00</div>
@@ -1290,7 +1293,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/MxQ0TfVR/Chat-GPT-Image-6-de-ago-de-2026-23-44-55.png" alt="Chat GPT Image 6 de ago de 2026 23 44 55" border="0">
+<img src="https://i.ibb.co/MxQ0TfVR/Chat-GPT-Image-6-de-ago-de-2026-23-44-55.png" alt="Chat GPT Image 6 de ago de 2026 23 44 55" border="0" decoding="async" loading="lazy">
 <h3>CREME DE CUPUAÇU</h3>
 <p>Escolha o tamanho e os mesmos acompanhamentos do açaí.</p>
 <div class="preco">A partir de R$ 11,90</div>
@@ -1381,7 +1384,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/7x65wZVq/coca-zero.png" alt="coca zero" border="0">
+<img src="https://i.ibb.co/7x65wZVq/coca-zero.png" alt="coca zero" border="0" decoding="async" loading="lazy">
 <h3>COCA COLA ZERO LATA</h3>
 <p>Refrigerante.</p>
 <div class="preco">R$ 6,00</div>
@@ -1389,7 +1392,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/kgMPVj5j/SPRITE-2.png" alt="SPRITE (2)" border="0">
+<img src="https://i.ibb.co/kgMPVj5j/SPRITE-2.png" alt="SPRITE (2)" border="0" decoding="async" loading="lazy">
 <h3>SPRITE LATA</h3>
 <p>Refrigerante.</p>
 <div class="preco">R$ 6,00</div>
@@ -1397,7 +1400,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/ZRRHG3pG/fanta-uva-2.png" alt="fanta uva (2)" border="0">
+<img src="https://i.ibb.co/ZRRHG3pG/fanta-uva-2.png" alt="fanta uva (2)" border="0" decoding="async" loading="lazy">
 <h3>FANTA UVA LATA</h3>
 <p>Refrigerante.</p>
 <div class="preco">R$ 6,00</div>
@@ -1405,7 +1408,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/wrZRVjs0/fanta-laranja.png" alt="fanta laranja" border="0">
+<img src="https://i.ibb.co/wrZRVjs0/fanta-laranja.png" alt="fanta laranja" border="0" decoding="async" loading="lazy">
 <h3>FANTA LARANJA LATA</h3>
 <p>Refrigerante.</p>
 <div class="preco">R$ 6,00</div>
@@ -1413,7 +1416,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/HD1KJdqv/Chat-GPT-Image-13-09-2026-03-31-24.png" alt="Chat GPT Image 13 09 2026 03 31 24" border="0">
+<img src="https://i.ibb.co/HD1KJdqv/Chat-GPT-Image-13-09-2026-03-31-24.png" alt="Chat GPT Image 13 09 2026 03 31 24" border="0" decoding="async" loading="lazy">
 <h3>GUARANA LATA</h3>
 <p>Refrigerante.</p>
 <div class="preco">R$ 6,00</div>
@@ -1421,7 +1424,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/Psb1Rz7B/del-vale.png" alt="del vale" border="0">
+<img src="https://i.ibb.co/Psb1Rz7B/del-vale.png" alt="del vale" border="0" decoding="async" loading="lazy">
 <h3>DELL VALE LATA</h3>
 <p>Bebida.</p>
 <div class="preco">R$ 7,00</div>
@@ -1429,7 +1432,7 @@ ESCOLHER SABOR
 </div>
 
 <div class="produto">
-<img src="https://i.ibb.co/j9f6gt5r/agua.png" alt="agua" border="0">
+<img src="https://i.ibb.co/j9f6gt5r/agua.png" alt="agua" border="0" decoding="async" loading="lazy">
 <h3>ÁGUA MINERAL</h3>
 <p>Água mineral.</p>
 <div class="preco">R$ 3,50</div>
@@ -4977,7 +4980,7 @@ verificarHorario();
     const candidatos=cards.filter(c=>!usados.has(c.querySelector('h3')?.innerText.trim())).sort(()=>Math.random()-.5).slice(0,4);
     grid.innerHTML=candidatos.map((c,i)=>{
       const img=c.querySelector('img')?.src||''; const nome=c.querySelector('h3')?.innerText||'Produto'; const preco=c.querySelector('.preco')?.innerText||'';
-      return `<div class="suggestion-card"><img src="${img}" alt="${nome}"><div style="flex:1"><strong>${nome}</strong><span>${preco}</span><button type="button" data-sug="${i}">+ ADICIONAR</button></div></div>`;
+      return `<div class="suggestion-card"><img src="${img}" alt="${nome}" decoding="async" loading="lazy"><div style="flex:1"><strong>${nome}</strong><span>${preco}</span><button type="button" data-sug="${i}">+ ADICIONAR</button></div></div>`;
     }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#999;padding:25px">Seu pedido já está cheio de boas escolhas 😍</div>';
     candidatos.forEach((c,i)=>grid.querySelector(`[data-sug="${i}"]`)?.addEventListener('click',()=>{
       c.querySelector('.btn-add')?.click();
@@ -7227,7 +7230,7 @@ function esc(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function ensureModal(){if(document.getElementById('ndComboModal'))return;const m=document.createElement('div');m.id='ndComboModal';m.innerHTML='<div class="r11-combo-panel" onclick="event.stopPropagation()"><div class="r11-combo-head"><div><h2 id="r11ComboTitle"></h2><small>ESCOLHAS OBRIGATÓRIAS • O COMBO SÓ ENTRA NO CARRINHO DEPOIS DE MONTADO</small></div><button class="r11-close" type="button" onclick="fecharComboPersonalizacao()">×</button></div><div id="r11ComboContent"></div></div>';m.addEventListener('click',e=>{if(e.target===m)fecharComboPersonalizacao()});document.body.appendChild(m)}
 function optionsHtml(opts,name,prefix){const arr=Array.isArray(opts)?opts:[];return '<div class="r11-simple-select"><select class="r11-choice-select" name="'+name+'" id="'+prefix+'"><option value="">TOQUE AQUI E ESCOLHA</option>'+arr.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></div>'}
-function addonHtml(prefix){return '<div class="r11-addons" id="'+prefix+'_addons"><div class="r11-bite">🍔 QUER TAL ADICIONAR ITENS NO SEU LANCHE ? E DEIXAR ELE DO JEITO QUE VOCE GOSTA<br><span style="font-size:10px;color:#ffb36d">ESCOLHA SEUS ADICIONAIS</span></div><div class="r11-addon-grid">'+ADDONS.map((a,i)=>'<div class="r11-addon"><input type="checkbox" id="'+prefix+'_a_'+i+'" data-price="'+a[1]+'" data-name="'+esc(a[0])+'"><label for="'+prefix+'_a_'+i+'"><img src="'+a[2]+'" alt="'+esc(a[0])+'"><span>'+esc(a[0])+'</span><br><b>+'+money(a[1])+'</b></label></div>').join('')+'</div><div class="r11-note">Os adicionais são opcionais e entram no valor do combo apenas se forem marcados.</div></div>'}
+function addonHtml(prefix){return '<div class="r11-addons" id="'+prefix+'_addons"><div class="r11-bite">🍔 QUER TAL ADICIONAR ITENS NO SEU LANCHE ? E DEIXAR ELE DO JEITO QUE VOCE GOSTA<br><span style="font-size:10px;color:#ffb36d">ESCOLHA SEUS ADICIONAIS</span></div><div class="r11-addon-grid">'+ADDONS.map((a,i)=>'<div class="r11-addon"><input type="checkbox" id="'+prefix+'_a_'+i+'" data-price="'+a[1]+'" data-name="'+esc(a[0])+'"><label for="'+prefix+'_a_'+i+'"><img src="'+a[2]+'" alt="'+esc(a[0])+'" decoding="async" loading="lazy"><span>'+esc(a[0])+'</span><br><b>+'+money(a[1])+'</b></label></div>').join('')+'</div><div class="r11-note">Os adicionais são opcionais e entram no valor do combo apenas se forem marcados.</div></div>'}
 function sectionHtml(sec,idx){
  const id='r11s'+idx;
  if(sec.type==='fixed'){
@@ -7383,12 +7386,12 @@ function renderBest(){
  const pool=cards.slice();
  for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
  const picks=pool.slice(0,3);
- grid.innerHTML=picks.map((x,i)=>'<article class="r11-best-card nd-daily-best-card"><div class="nd-best-rank">#'+(i+1)+'</div><img src="'+x.img+'" alt="'+esc(x.name)+'"><div><strong>'+esc(x.name)+'</strong><span>'+esc(x.btn.closest('.produto').querySelector('.preco')?.textContent||'')+'</span><small>⭐ DESTAQUE DE HOJE</small></div><button type="button">ADICIONAR</button></article>').join('');
+ grid.innerHTML=picks.map((x,i)=>'<article class="r11-best-card nd-daily-best-card"><div class="nd-best-rank">#'+(i+1)+'</div><img src="'+x.img+'" alt="'+esc(x.name)+'" decoding="async" loading="lazy"><div><strong>'+esc(x.name)+'</strong><span>'+esc(x.btn.closest('.produto').querySelector('.preco')?.textContent||'')+'</span><small>⭐ DESTAQUE DE HOJE</small></div><button type="button">ADICIONAR</button></article>').join('');
  grid.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const x=picks[i];if(configs[x.name])open(x.name,configs[x.name].price);else x.btn.click()});
  const head=s.querySelector('.r11-best-head p');if(head)head.textContent='A LISTA É ATUALIZADA TODOS OS DIAS.';
 }
-function buildPromo(){if(document.getElementById('ndUvaPromo'))return;const h=document.querySelector('#ndAutoBest');if(!h)return;const p=document.createElement('section');p.id='ndUvaPromo';p.innerHTML='<img src="https://i.ibb.co/9kC6V4gP/Chat-GPT-Image-5-09-2026-06-50-46.png" alt="Doce surpresa de uva"><div class="r11-promo-copy"><div class="k">🔥 DESCONTO EXCLUSIVO NO SITE</div><h2>DOCE SURPRESA DE UVA</h2><p>Somente pelo site da ND BURGS</p><div class="r11-promo-old">DE R$ 12,00</div><div class="r11-promo-price">POR R$ 7,90</div><button type="button">ADICIONAR AO CARRINHO</button></div>';const destino=document.querySelector('#artesanais');if(destino)destino.insertAdjacentElement('afterend',p);else h.insertAdjacentElement('afterend',p);p.querySelector('button').onclick=()=>{if(typeof window.adicionar==='function')window.adicionar('SURPRESA DE UVA',7.90)}}
-function buildQuick(){if(document.getElementById('ndFinalQuick'))return;const footer=document.querySelector('footer');if(!footer)return;const picks=['COMBO MAIS VENDIDO','COMBO DOCE','COMBO GELADO','COMBO SÓ LOVE','X-BACON','NUNES','GADEIA','BATATA'];const cards=[...document.querySelectorAll('.produto')].map(productInfo).filter(Boolean);const data=picks.map(n=>cards.find(x=>norm(x.name)===norm(n))).filter(Boolean);const s=document.createElement('section');s.id='ndFinalQuick';s.innerHTML='<h2>⚡ ESCOLHAS RÁPIDAS</h2><p>Se já sabe o que quer, adicione em um toque.</p><div class="r11-quick-grid">'+data.map((x,i)=>'<div class="r11-q"><img src="'+x.img+'" alt="'+esc(x.name)+'"><div><b>'+esc(x.name)+'</b><span>'+esc(x.btn.closest('.produto').querySelector('.preco')?.textContent||'')+'</span><button type="button">ADICIONAR</button></div></div>').join('')+'</div>';footer.parentNode.insertBefore(s,footer);s.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const x=data[i];if(configs[x.name])open(x.name,configs[x.name].price);else x.btn.click()})}
+function buildPromo(){if(document.getElementById('ndUvaPromo'))return;const h=document.querySelector('#ndAutoBest');if(!h)return;const p=document.createElement('section');p.id='ndUvaPromo';p.innerHTML='<img src="https://i.ibb.co/9kC6V4gP/Chat-GPT-Image-5-09-2026-06-50-46.png" alt="Doce surpresa de uva" decoding="async" loading="lazy"><div class="r11-promo-copy"><div class="k">🔥 DESCONTO EXCLUSIVO NO SITE</div><h2>DOCE SURPRESA DE UVA</h2><p>Somente pelo site da ND BURGS</p><div class="r11-promo-old">DE R$ 12,00</div><div class="r11-promo-price">POR R$ 7,90</div><button type="button">ADICIONAR AO CARRINHO</button></div>';const destino=document.querySelector('#artesanais');if(destino)destino.insertAdjacentElement('afterend',p);else h.insertAdjacentElement('afterend',p);p.querySelector('button').onclick=()=>{if(typeof window.adicionar==='function')window.adicionar('SURPRESA DE UVA',7.90)}}
+function buildQuick(){if(document.getElementById('ndFinalQuick'))return;const footer=document.querySelector('footer');if(!footer)return;const picks=['COMBO MAIS VENDIDO','COMBO DOCE','COMBO GELADO','COMBO SÓ LOVE','X-BACON','NUNES','GADEIA','BATATA'];const cards=[...document.querySelectorAll('.produto')].map(productInfo).filter(Boolean);const data=picks.map(n=>cards.find(x=>norm(x.name)===norm(n))).filter(Boolean);const s=document.createElement('section');s.id='ndFinalQuick';s.innerHTML='<h2>⚡ ESCOLHAS RÁPIDAS</h2><p>Se já sabe o que quer, adicione em um toque.</p><div class="r11-quick-grid">'+data.map((x,i)=>'<div class="r11-q"><img src="'+x.img+'" alt="'+esc(x.name)+'" decoding="async" loading="lazy"><div><b>'+esc(x.name)+'</b><span>'+esc(x.btn.closest('.produto').querySelector('.preco')?.textContent||'')+'</span><button type="button">ADICIONAR</button></div></div>').join('')+'</div>';footer.parentNode.insertBefore(s,footer);s.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const x=data[i];if(configs[x.name])open(x.name,configs[x.name].price);else x.btn.click()})}
 function hideOld(){['#nd20Best','#ndR3Quick','#ndR7Reco','#ndR7Recent','#nd20QuickNav','#ndCartFab','#ndCartLabel'].forEach(sel=>document.querySelectorAll(sel).forEach(e=>e.style.display='none'))}
 function ensureStatusPosition(){const st=document.getElementById('ndR8Status');if(st)st.style.display='none'}
 function init(){patchComboButtons();hideOld();buildBest();renderBest();buildPromo();buildQuick();ensureStatusPosition();}
@@ -9675,7 +9678,7 @@ function buildSuperOffer(){
  let sec=$('#nd26SuperOffer');if(!sec){sec=document.createElement('section');sec.id='nd26SuperOffer';const footer=document.querySelector('footer');(footer?footer.parentNode.insertBefore(sec,footer):document.body.appendChild(sec));}
  const d=dailyOfferData();if(!d)return;
  const offerPrice=Math.max(0,d.price-2);
- sec.innerHTML='<div class="nd26-offer-head"><div><div class="nd26-offer-kicker">🔥 EXCLUSIVO NO SITE</div><div class="nd26-offer-title">SUPER OFERTA</div></div><div class="nd26-offer-badge">OFERTA DO DIA</div></div><div class="nd26-offer-card"><img class="nd26-offer-img" src="'+d.img.replace(/"/g,'&quot;')+'" alt="'+d.name.replace(/"/g,'&quot;')+'"><div><div class="nd26-offer-name">'+d.name.replace(/[<>]/g,'')+'</div><div class="nd26-offer-desc">Uma oportunidade especial para pedir hoje pelo site da ND BURGS.</div><div class="nd26-offer-price">'+money(offerPrice)+'</div></div><button type="button" class="nd26-offer-btn" id="nd26OfferBtn">QUERO ESSA OFERTA</button></div>';
+ sec.innerHTML='<div class="nd26-offer-head"><div><div class="nd26-offer-kicker">🔥 EXCLUSIVO NO SITE</div><div class="nd26-offer-title">SUPER OFERTA</div></div><div class="nd26-offer-badge">OFERTA DO DIA</div></div><div class="nd26-offer-card"><img class="nd26-offer-img" src="'+d.img.replace(/"/g,'&quot;')+'" alt="'+d.name.replace(/"/g,'&quot;')+'" decoding="async" loading="lazy"><div><div class="nd26-offer-name">'+d.name.replace(/[<>]/g,'')+'</div><div class="nd26-offer-desc">Uma oportunidade especial para pedir hoje pelo site da ND BURGS.</div><div class="nd26-offer-price">'+money(offerPrice)+'</div></div><button type="button" class="nd26-offer-btn" id="nd26OfferBtn">QUERO ESSA OFERTA</button></div>';
  $('#nd26OfferBtn').onclick=()=>{if(typeof window.adicionar==='function'){window.adicionar(d.name,offerPrice)}};
 }
 function init(){
