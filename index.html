@@ -11956,7 +11956,7 @@ function initEnderecoSemErro(){
 
   /* Só considera válido quando o cliente realmente toca/clica numa sugestão. */
   list.addEventListener('click',function(e){
-    const option=e.target.closest('.nd26-option');
+    const option=e.target.closest('.nd26-option,.nd-region-option');
     if(!option) return;
     setTimeout(function(){
       street.dataset.valid='1';
@@ -12055,7 +12055,7 @@ else boot();
   }
   // Seleção sincronizada antes que os handlers antigos validem o clique.
   list.addEventListener('click',function(e){
-   const option=e.target.closest('.nd26-option');if(!option)return;
+   const option=e.target.closest('.nd26-option,.nd-region-option');if(!option)return;
    const picked=option.dataset.street||option.getAttribute('data-street')||option.querySelector('span')?.textContent||'';
    const exact=findStreet(picked);if(!exact)return;
    street.value=exact;street.dataset.valid='1';street.classList.add('nd-address-selected');
@@ -12343,6 +12343,109 @@ body.nd-store-closed-locked #ndClosedStoreScreen{display:flex!important}
  document.addEventListener('submit',function(e){if(!isOpenNow()){e.preventDefault();e.stopPropagation();lock();}},true);
  function start(){lock();setInterval(lock,15000)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
+
+
+
+
+<!-- ND BURGS R52: UX responsiva + pop-up ligado à lista REAL de ruas -->
+<style id="nd-r52-responsive-redesign">
+:root{--nd-r52-gold:#ffd400;--nd-r52-bg:#080808;--nd-r52-panel:#141414;--nd-r52-panel2:#1c1c1c;--nd-r52-line:#303030;--nd-r52-muted:#b8b8b8}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--nd-r52-bg)!important;color:#f8f8f8!important;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
+header{background:rgba(5,5,5,.96)!important;border-bottom:1px solid rgba(255,212,0,.55)!important;box-shadow:0 8px 26px rgba(0,0,0,.32)!important;backdrop-filter:blur(12px)}
+.horarios-box{border-color:rgba(255,212,0,.48)!important;border-radius:16px!important;background:linear-gradient(145deg,#191919,#0e0e0e)!important;box-shadow:0 8px 25px rgba(0,0,0,.25)!important}
+#ndTopAddress{z-index:1800!important;border:1px solid rgba(255,212,0,.7)!important;border-radius:22px!important;background:radial-gradient(circle at 10% 0,rgba(255,212,0,.10),transparent 35%),linear-gradient(145deg,#171717,#090909 78%)!important;box-shadow:0 16px 45px rgba(0,0,0,.36)!important;color:#fff!important}
+#ndTopAddress .nd26-title{font-size:clamp(25px,5vw,38px)!important;line-height:1.06!important;letter-spacing:-.7px!important;color:#fff!important}
+#ndTopAddress .nd26-title strong{color:var(--nd-r52-gold)!important}
+#ndTopAddress .nd26-kicker{color:var(--nd-r52-gold)!important;letter-spacing:1.2px!important}
+#ndTopAddress .nd26-sub{color:#c9c9c9!important;line-height:1.55!important}
+#ndTopAddress input,#ndTopAddress select,#ndTopAddress textarea{background:#101010!important;color:#fff!important;border:1px solid #414141!important;border-radius:13px!important;min-height:52px!important;font-size:16px!important;box-shadow:none!important}
+#ndTopAddress input:focus,#ndTopAddress select:focus,#ndTopAddress textarea:focus{border-color:var(--nd-r52-gold)!important;outline:3px solid rgba(255,212,0,.15)!important}
+#ndTopAddress .nd26-mode{min-height:54px!important;border-radius:14px!important;border:1px solid #383838!important;background:#151515!important;color:#f4f4f4!important;font-weight:900!important}
+#ndTopAddress .nd26-mode.active{border-color:var(--nd-r52-gold)!important;background:linear-gradient(135deg,#3a3100,#171717)!important;color:#ffe45c!important;box-shadow:inset 0 0 0 1px rgba(255,212,0,.12)!important}
+#ndTopAddress .nd26-save,#ndTopAddress #nd26SaveAddress{min-height:56px!important;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,#ffe45c,#ffc400)!important;color:#111!important;font-weight:1000!important;box-shadow:0 8px 20px rgba(255,196,0,.12)!important}
+#ndTopAddress .nd26-extra-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:12px 0!important}
+#ndTopAddress .nd26-extra-actions button{min-height:48px!important;padding:10px!important;border:1px solid rgba(255,212,0,.55)!important;border-radius:12px!important;background:#181818!important;color:#ffe45c!important;font-weight:900!important;font-size:12px!important}
+.produtos{gap:13px!important}
+.produto{min-width:0!important;border:1px solid #303030!important;border-radius:17px!important;background:linear-gradient(155deg,#191919,#0c0c0c)!important;box-shadow:0 7px 20px rgba(0,0,0,.22)!important;transition:border-color .18s ease,transform .18s ease!important}
+.produto:hover{border-color:rgba(255,212,0,.7)!important;transform:translateY(-2px)!important}
+.produto-imagem{border-radius:12px!important;background:#101010!important}
+.produto h3{color:#fff!important;line-height:1.22!important}
+.produto p{color:#bdbdbd!important}
+.produto .preco,.produto .preco-produto,.produto [class*="preco"]{color:var(--nd-r52-gold)!important;text-shadow:none!important}
+.produto .btn-add,.btn-add{background:linear-gradient(135deg,#ffe45c,#ffc400)!important;color:#111!important;border-radius:12px!important;min-height:46px!important;font-weight:1000!important;box-shadow:none!important}
+.categoria-btn{background:#171717!important;border:1px solid #303030!important;border-radius:12px!important;color:#eee!important;min-height:46px!important}
+.categoria-btn.active,.categoria-btn[aria-selected="true"]{border-color:var(--nd-r52-gold)!important;color:var(--nd-r52-gold)!important;background:#25210d!important}
+.carrinho{border:1px solid #333!important;border-radius:18px!important;background:#121212!important}
+button,.btn,a{touch-action:manipulation}
+button{transition:filter .15s ease,transform .15s ease}
+button:active{transform:scale(.985)}
+#ndR52StreetPopup{position:fixed;inset:0;z-index:2147483002;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.9);backdrop-filter:blur(8px)}
+#ndR52StreetPopup.show{display:flex}
+#ndR52StreetCard{width:min(760px,100%);max-height:min(94dvh,900px);display:flex;flex-direction:column;overflow:hidden;border:3px solid var(--nd-r52-gold);border-radius:23px;background:radial-gradient(ellipse at top,rgba(255,212,0,.16),transparent 65%),linear-gradient(150deg,#1a1a1a,#080808 75%);color:#fff;box-shadow:0 0 0 5px rgba(255,212,0,.12),0 25px 90px #000}
+#ndR52StreetHead{padding:clamp(17px,4vw,28px) 16px 14px;text-align:center}
+#ndR52StreetIcon{font-size:clamp(40px,8vw,62px);line-height:1;margin-bottom:8px}
+#ndR52StreetTitle{font-size:clamp(25px,6vw,42px);font-weight:1000;line-height:1.02;letter-spacing:-.8px;color:var(--nd-r52-gold)}
+#ndR52StreetMessage{margin:12px auto 0;max-width:590px;font-size:clamp(15px,3.6vw,21px);font-weight:900;line-height:1.4}
+#ndR52StreetMessage strong{color:var(--nd-r52-gold);text-decoration:underline;text-underline-offset:4px}
+#ndR52StreetHint{margin:0 14px 8px;padding:10px 12px;border:1px solid #343434;border-radius:12px;background:#101010;color:#ddd;font-size:13px;text-align:center}
+#ndR52StreetListHost{overflow-y:auto;overscroll-behavior:contain;max-height:45dvh;padding:0 12px 12px}
+#ndR52StreetListHost #ndTopStreetList{position:static!important;inset:auto!important;display:block!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#ndR52StreetListHost .nd26-option,#ndR52StreetListHost .nd-region-option{min-height:58px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 8px!important;padding:13px!important;border:2px solid #3d3d3d!important;border-radius:13px!important;background:linear-gradient(110deg,#252525,#101010)!important;color:#fff!important;font-size:clamp(14px,3.4vw,18px)!important;font-weight:900!important;cursor:pointer!important}
+#ndR52StreetListHost .nd26-option:after,#ndR52StreetListHost .nd-region-option:after{content:"TOQUE PARA SELECIONAR  ›";display:block;max-width:115px;color:var(--nd-r52-gold);font-size:10px;line-height:1.25;text-align:right;flex-shrink:0}
+#ndR52StreetListHost .nd26-option small,#ndR52StreetListHost .nd-region-option small{color:var(--nd-r52-gold)!important;white-space:nowrap!important;font-size:14px!important}
+#ndR52StreetFooter{padding:12px 14px 15px;border-top:1px solid #333;color:#bbb;font-size:12px;text-align:center;line-height:1.5}
+#ndR52StreetClose{width:100%;min-height:46px;margin-top:9px;border:1px solid #555;border-radius:12px;background:#222;color:#fff;font-weight:900}
+#ndStreetPickOverlay{display:none!important}
+@media(min-width:900px){.produtos{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}.produto{padding:13px!important}.produto-imagem{height:190px!important}}
+@media(max-width:600px){html{scroll-padding-top:72px}.horarios{padding:0 9px!important}#ndTopAddress{width:calc(100% - 16px)!important;margin:10px auto!important;padding:15px!important;border-radius:19px!important}.produtos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.produto{padding:8px!important;border-radius:14px!important}.produto-imagem{height:clamp(112px,32vw,150px)!important;margin-bottom:8px!important}.produto h3{font-size:clamp(12px,3.5vw,15px)!important}.produto p{font-size:11px!important;line-height:1.35!important;min-height:0!important}.produto .preco,.produto .preco-produto,.produto [class*="preco"]{font-size:17px!important}.produto .btn-add,.btn-add{min-height:43px!important;padding:9px 6px!important;font-size:12px!important}.categoria-menu{gap:7px!important}.categoria-btn{padding:10px 7px!important;font-size:12px!important}#ndR52StreetPopup{padding:7px}#ndR52StreetCard{max-height:96dvh;border-radius:18px}#ndR52StreetHead{padding:17px 11px 12px}#ndR52StreetListHost{max-height:39dvh;padding:0 8px 8px}#ndR52StreetListHost .nd26-option,#ndR52StreetListHost .nd-region-option{min-height:55px!important;padding:10px!important;font-size:14px!important}#ndR52StreetListHost .nd26-option:after,#ndR52StreetListHost .nd-region-option:after{max-width:85px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script id="nd-r52-address-popup-fix">
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+let ready=false,oldParent=null,oldNext=null;
+function makePopup(){
+ let p=$('#ndR52StreetPopup');if(p)return p;
+ p=document.createElement('div');p.id='ndR52StreetPopup';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','ndR52StreetTitle');
+ p.innerHTML='<div id="ndR52StreetCard"><div id="ndR52StreetHead"><div id="ndR52StreetIcon">📍</div><div id="ndR52StreetTitle">ATENÇÃO! SELECIONE SUA RUA</div><div id="ndR52StreetMessage">É <strong>OBRIGATÓRIO CLICAR</strong> em uma das sugestões abaixo.<br>Não basta apenas digitar o nome!</div></div><div id="ndR52StreetHint">👇 Confira o nome da rua e a taxa de entrega e toque na opção correta.</div><div id="ndR52StreetListHost"></div><div id="ndR52StreetFooter">Depois de selecionar a rua, informe o número da residência.<button type="button" id="ndR52StreetClose">VOLTAR E CORRIGIR A PESQUISA</button></div></div>';
+ document.body.appendChild(p);
+ p.addEventListener('click',e=>{if(e.target===p)close()});
+ $('#ndR52StreetClose').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('show'))close()});
+ return p;
+}
+function close(){const p=$('#ndR52StreetPopup');if(p)p.classList.remove('show');const old=$('#ndStreetPickOverlay');if(old)old.classList.remove('show')}
+function attach(){
+ const street=$('#ndTopStreet'),list=$('#ndTopStreetList'),number=$('#ndTopNumber'),save=$('#nd26SaveAddress');
+ if(!street||!list||!number||!save)return false;
+ if(ready)return true;ready=true;
+ const popup=makePopup(),host=$('#ndR52StreetListHost');
+ oldParent=list.parentNode;oldNext=list.nextSibling;
+ host.appendChild(list);list.classList.add('nd-r52-real-street-list');
+ function show(){if(street.value.trim().length<2)return;const legacy=$('#ndStreetPickOverlay');if(legacy)legacy.classList.remove('show');popup.classList.add('show');list.classList.add('show')}
+ street.addEventListener('input',()=>{setTimeout(()=>{if(street.value.trim().length>=2)show();else close()},30)});
+ street.addEventListener('focus',()=>{if(street.value.trim().length>=2)show()});
+ list.addEventListener('click',e=>{
+   const option=e.target.closest('.nd26-option,.nd-region-option');if(!option)return;
+   setTimeout(()=>{if(street.dataset.valid==='1'){close();if(!number.value.trim())number.focus()}},0);
+ });
+ save.addEventListener('click',e=>{
+   if(street.dataset.valid==='1')return;
+   e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+   alert('É OBRIGATÓRIO CLICAR em uma rua da lista de sugestões. Digitar o nome sozinho não confirma o endereço nem a taxa.');
+   show();street.focus();
+ },true);
+ // Prevent the old popup from covering the corrected one while keeping its street renderer intact.
+ document.addEventListener('input',e=>{if(e.target===street&&street.value.trim().length>=2){const legacy=$('#ndStreetPickOverlay');if(legacy)legacy.classList.remove('show')}},true);
+ return true;
+}
+function boot(){if(attach())return;let tries=0;const timer=setInterval(()=>{if(attach()||++tries>100)clearInterval(timer)},250)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 
