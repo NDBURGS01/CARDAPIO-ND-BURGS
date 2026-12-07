@@ -900,10 +900,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </div>
 
 <div class="horarios-linha">
-📅 TODOS OS DIAS • 24 HORAS
+📅 TERÇA A SÁBADO • 18:00 ÀS 00:30<br>📅 DOMINGO • 18:00 ÀS 00:00<br>🚫 SEGUNDA-FEIRA • FECHADO
 </div>
 
-<div id="statusHorario" class="status-aberto">🟢 ABERTO AGORA • PEDIDOS 24H</div>
+<div id="statusHorario" class="status-fechado">🔴 VERIFICANDO HORÁRIO...</div>
 
 </div>
 
@@ -8040,41 +8040,33 @@ function getLast(){try{const a=JSON.parse(localStorage.getItem(R17_LAST)||'[]');
 
 function isOpenNow(){
   const d=new Date(), day=d.getDay(), mins=d.getHours()*60+d.getMinutes();
-  if(day===1)return false; // segunda fechada
-  return mins>=18*60 || mins<=30; // 18:00 até 00:30
+  // Terça a sábado: 18:00–00:30 do dia seguinte.
+  // Domingo: 18:00–00:00. Segunda-feira: fechado.
+  if(day===1) return false;
+  if(day===0) return mins < 30 || mins >= 18*60;
+  if(day>=2 && day<=6) return mins >= 18*60;
+  return false;
 }
 function nextOpening(){
   const d=new Date(), day=d.getDay(), mins=d.getHours()*60+d.getMinutes();
   const names=['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'];
-  let nextDay=day;
-
-  /* Segunda-feira é o único dia totalmente fechado. */
-  if(day===1){
-    nextDay=2;
-  }
-  /* Antes da abertura, o próximo atendimento é SEMPRE no próprio dia,
-     exceto segunda-feira. */
-  else if(mins<18*60){
-    nextDay=day;
-  }
-  /* Depois do fechamento, procura o próximo dia de funcionamento. */
-  else{
-    nextDay=(day===0)?2:1;
-  }
-
-  return 'ESTAREMOS A TODO VAPOR '+names[nextDay]+' ÀS 18:00.';
+  let nextDay;
+  if(day===1) nextDay=2;
+  else if(mins < 18*60) nextDay=day;
+  else nextDay=(day===6)?0:(day===0?2:day+1);
+  return 'VOLTAMOS '+names[nextDay]+' ÀS 18:00.';
 }
 function updateHours(){
   const open=isOpenNow();
   const title=qs('.horarios-titulo'), line=qs('.horarios-linha'), status=qs('#statusHorario');
   if(title)title.textContent=open?'🟢 PEDIDOS ABERTOS':'🔴 PEDIDOS FECHADOS';
-  if(line)line.innerHTML='📅 <b>TERÇA A DOMINGO</b> • 18:00 ÀS 00:30';
+  if(line)line.innerHTML='📅 <b>TERÇA A SÁBADO</b> • 18:00 ÀS 00:30<br>📅 <b>DOMINGO</b> • 18:00 ÀS 00:00<br>🚫 <b>SEGUNDA-FEIRA</b> • FECHADO';
   if(status){
     status.className=open?'status-aberto':'status-fechado';
     status.textContent=open?'🟢 ESTAMOS ACEITANDO PEDIDOS • #BORADENDBURGS':'🔴 ESTAMOS FECHADOS • '+nextOpening();
   }
   const note=qs('#ndR17StatusNote');
-  if(note)note.innerHTML=open?'🛵 <b>Delivery e retirada:</b> pedidos online liberados agora.':'⏰ <b>Atendimento fechado:</b> o site continua disponível para você montar seu pedido, mas o envio será liberado no horário de atendimento.';
+  if(note)note.innerHTML=open?'🛵 <b>Delivery e retirada:</b> pedidos online liberados agora.':'⏰ <b>Atendimento fechado:</b> você pode consultar o cardápio, mas não pode enviar pedidos agora.';
 }
 
 function addStaticSections(){
@@ -12101,6 +12093,64 @@ else boot();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  let tries=0;const timer=setInterval(function(){init();if($('#nd26SaveAddress')?.dataset.ndConfirmUX==='1'||++tries>50)clearInterval(timer);},250);
+})();
+</script>
+
+
+<!-- ND BURGS: BLOQUEIO REAL DE ENVIO FORA DO HORÁRIO -->
+<script id="nd-business-hours-send-guard">
+(function(){
+ 'use strict';
+ function isOpen(){
+   const d=new Date(), day=d.getDay(), m=d.getHours()*60+d.getMinutes();
+   if(day===1) return false; // segunda fechada
+   if(day===0) return m<30 || m>=1080; // domingo fecha à meia-noite; 00:00–00:29 é continuação do sábado
+   return day>=2 && day<=6 && m>=1080; // terça a sábado, 18:00–00:30
+ }
+ function nextOpening(){
+   const d=new Date(), day=d.getDay(), m=d.getHours()*60+d.getMinutes();
+   const names=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+   let next;
+   if(day===1) next=2;
+   else if(m<1080) next=day;
+   else next=(day===6)?0:(day===0?2:day+1);
+   return 'Voltamos '+names[next]+' às 18:00.';
+ }
+ function block(){
+   if(isOpen()) return false;
+   alert('🔴 A ND BURGS ESTÁ FECHADA E NÃO ESTÁ ACEITANDO PEDIDOS AGORA.\\n\\nHorários:\\nTerça a sábado: 18:00 às 00:30\\nDomingo: 18:00 às 00:00\\nSegunda-feira: fechado.\\n\\n'+nextOpening());
+   return true;
+ }
+ function patch(){
+   ['finalizarPedidoModal','finalizarPedido'].forEach(name=>{
+     const fn=window[name];
+     if(typeof fn!=='function'||fn.__ndHoursGuard)return;
+     const wrapped=function(){
+       if(block()) return false;
+       return fn.apply(this,arguments);
+     };
+     wrapped.__ndHoursGuard=true;
+     wrapped.__ndHoursOriginal=fn;
+     window[name]=wrapped;
+   });
+ }
+ document.addEventListener('click',function(e){
+   const b=e.target.closest('#ndFinalOpenWhatsApp, #ndFinalSendGate button, button[onclick*="finalizarPedido"], .btn-whatsapp');
+   if(!b||isOpen()) return;
+   e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();block();
+ },true);
+ function update(){
+   const d=new Date(),day=d.getDay(),m=d.getHours()*60+d.getMinutes();
+   const open=isOpen();
+   const title=document.querySelector('.horarios-titulo');
+   const line=document.querySelector('.horarios-linha');
+   const status=document.getElementById('statusHorario');
+   if(title)title.textContent=open?'🟢 PEDIDOS ABERTOS':'🔴 PEDIDOS FECHADOS';
+   if(line)line.innerHTML='📅 <b>TERÇA A SÁBADO</b> • 18:00 ÀS 00:30<br>📅 <b>DOMINGO</b> • 18:00 ÀS 00:00<br>🚫 <b>SEGUNDA-FEIRA</b> • FECHADO';
+   if(status){status.className=open?'status-aberto':'status-fechado';status.textContent=open?'🟢 ESTAMOS ACEITANDO PEDIDOS • #BORADENDBURGS':'🔴 ESTAMOS FECHADOS • '+nextOpening();}
+ }
+ function boot(){patch();update();setInterval(function(){patch();update()},15000);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 
