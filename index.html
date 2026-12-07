@@ -12273,5 +12273,78 @@ else boot();
 })();
 </script>
 
+
+<!-- ND BURGS R50: BLOQUEIO TOTAL DA LOJA QUANDO FECHADA -->
+<style id="nd-r50-closed-store-screen">
+#ndClosedStoreScreen{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.96);color:#fff;overflow:auto}
+#ndClosedStoreScreen.show{display:flex}
+#ndClosedStoreCard{width:min(620px,100%);padding:clamp(24px,6vw,46px) clamp(18px,5vw,36px);border:3px solid #ffd400;border-radius:26px;background:radial-gradient(ellipse at top,rgba(255,212,0,.17),transparent 58%),linear-gradient(150deg,#202020,#080808 72%);box-shadow:0 0 0 5px rgba(255,212,0,.12),0 24px 90px #000;text-align:center}
+#ndClosedStoreIcon{font-size:clamp(54px,12vw,86px);line-height:1;margin-bottom:18px}
+#ndClosedStoreTitle{font-size:clamp(32px,8vw,56px);line-height:1;font-weight:1000;letter-spacing:-1.5px;color:#ffd400;text-transform:uppercase}
+#ndClosedStoreLead{margin:18px auto 12px;max-width:500px;font-size:clamp(18px,4.5vw,25px);line-height:1.35;font-weight:900}
+#ndClosedStoreCopy{margin:0 auto 22px;max-width:490px;color:#dedede;font-size:clamp(14px,3.7vw,18px);line-height:1.6}
+#ndClosedStoreHours{margin:0 auto 20px;padding:15px;border:1px solid #4c4c4c;border-radius:15px;background:#101010;text-align:left;font-size:clamp(14px,3.6vw,17px);line-height:1.9}
+#ndClosedStoreHours strong{color:#ffd400}
+#ndClosedStoreNext{padding:14px;border-radius:12px;background:#ffd400;color:#111;font-size:clamp(16px,4vw,21px);font-weight:1000}
+#ndClosedStoreNote{margin-top:14px;color:#aaa;font-size:12px;line-height:1.5}
+body.nd-store-closed-locked{overflow:hidden!important}
+body.nd-store-closed-locked #ndClosedStoreScreen{display:flex!important}
+</style>
+<script id="nd-r50-closed-store-lock">
+(function(){
+ 'use strict';
+ const OPEN_TEXT='Terça a sábado: 18h às 00h30 • Domingo: 18h às 00h • Segunda-feira: fechado';
+ function isOpenNow(){
+   const d=new Date(),day=d.getDay(),m=d.getHours()*60+d.getMinutes();
+   if(day===1)return false;
+   if(day===0)return m<30||m>=1080;
+   if(day===2)return m>=1080;
+   return day>=3&&day<=6&&(m<30||m>=1080);
+ }
+ function nextOpening(){
+   const d=new Date(),day=d.getDay(),m=d.getHours()*60+d.getMinutes();
+   const names=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+   let n;
+   if(day===1)n=2;
+   else if(m<1080)n=day;
+   else if(day===6)n=0;
+   else if(day===0)n=2;
+   else n=day+1;
+   return 'Voltamos '+names[n]+' às 18h.';
+ }
+ function makeScreen(){
+   let el=document.getElementById('ndClosedStoreScreen');
+   if(el)return el;
+   el=document.createElement('div');el.id='ndClosedStoreScreen';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','ndClosedStoreTitle');
+   el.innerHTML='<div id="ndClosedStoreCard"><div id="ndClosedStoreIcon">🔒🍔</div><div id="ndClosedStoreTitle">ESTAMOS FECHADOS!</div><div id="ndClosedStoreLead">A ND BURGS não está aceitando pedidos neste momento.</div><div id="ndClosedStoreCopy">Você poderá escolher seus lanches e finalizar seu pedido assim que a loja abrir. Obrigado pela compreensão! 💛</div><div id="ndClosedStoreHours"><strong>🕒 NOSSO HORÁRIO</strong><br>Terça a sábado: <strong>18h às 00h30</strong><br>Domingo: <strong>18h às 00h</strong><br>Segunda-feira: <strong>FECHADO</strong></div><div id="ndClosedStoreNext"></div><div id="ndClosedStoreNote">Esta tela será liberada automaticamente quando o atendimento começar.</div></div>';
+   document.body.appendChild(el);return el;
+ }
+ function lock(){
+   const closed=!isOpenNow();
+   const screen=makeScreen();
+   if(closed){
+     document.body.classList.add('nd-store-closed-locked');
+     screen.classList.add('show');
+     const next=document.getElementById('ndClosedStoreNext');if(next)next.textContent=nextOpening();
+   }else{
+     document.body.classList.remove('nd-store-closed-locked');
+     screen.classList.remove('show');
+   }
+   return closed;
+ }
+ // Bloqueia ações de compra e checkout enquanto a loja estiver fechada.
+ document.addEventListener('click',function(e){
+   if(isOpenNow())return;
+   const target=e.target;
+   if(!target||!target.closest)return;
+   const action=target.closest('.produto button,.produto a,button[data-r7-add],.nd-v3-up button,.suggestion-card button,.nd26-offer-btn,.r11-promo-copy button,.nd-r17-fb-btn,[onclick*="finalizarPedido"],#ndFinalOpenWhatsApp,.btn-whatsapp,#nd26SaveAddress');
+   if(action){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();lock();}
+ },true);
+ document.addEventListener('submit',function(e){if(!isOpenNow()){e.preventDefault();e.stopPropagation();lock();}},true);
+ function start(){lock();setInterval(lock,15000)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body>
 </html>
