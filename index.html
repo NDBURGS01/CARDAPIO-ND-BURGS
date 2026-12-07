@@ -1,15 +1,15 @@
 <html lang="pt-BR">
 <head>
 <!-- ND BURGS: controle de versão + proteção contra layout antigo no primeiro paint -->
-<meta name="nd-site-version" content="20260916-R47-R1-R4">
+<meta name="nd-site-version" content="20261207-R48-ENDERECO-RAPIDO">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
 (function () {
-  const ND_SITE_VERSION = "20260916-R47";
+  const ND_SITE_VERSION = "20261207-R48";
   const KEY = "ndburgs_site_version";
-  const RESET_KEY = "ndburgs_cache_reset_20260916";
+  const RESET_KEY = "ndburgs_cache_reset_20261207";
   document.documentElement.classList.add("nd-booting");
 
   async function resetOldCacheAndReload() {
@@ -57,12 +57,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ND BURGS">
-<link rel="manifest" href="./manifest.json?v=20260916-R47">
-<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=20260916-R47">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20260916-R47">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20260916-R47">
-<link rel="icon" type="image/png" href="./favicon.png?v=20260916-R47">
-<link rel="shortcut icon" type="image/png" href="./favicon.png?v=20260916-R47">
+<link rel="manifest" href="./manifest.json?v=20261207-R48">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=20261207-R48">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261207-R48">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20261207-R48">
+<link rel="icon" type="image/png" href="./favicon.png?v=20261207-R48">
+<link rel="shortcut icon" type="image/png" href="./favicon.png?v=20261207-R48">
 
 <title>ND BURGS | Faça seu pedido</title>
 
@@ -1626,7 +1626,7 @@ ESCOLHER SABOR
 <div id="enderecoArea">
 
 <label>Rua</label>
-<div class="address-search-wrap"><input id="ruaBusca" type="search" autocomplete="off" placeholder="🔎 Pesquisar sua rua"><small>Digite parte do nome para encontrar mais rápido.</small></div>
+<div class="address-search-wrap"><input id="ruaBusca" type="search" autocomplete="off" placeholder="🔎 Pesquisar sua rua"><small>Digite pelo menos 2 letras e toque na rua correta da lista.</small></div>
 <select id="rua" onchange="calcularTaxa()">
 
 <option value="">
@@ -5281,7 +5281,7 @@ function buildCheckout(){
     <select id="tipoPedidoModal" style="display:none"><option value="ENTREGA">ENTREGA</option><option value="RETIRADA">RETIRADA</option></select>
     <div id="enderecoAreaModal">
       <label>Pesquise sua rua</label>
-      <input id="ruaBuscaModal" type="search" autocomplete="off" placeholder="🔎 Digite o nome da rua">
+      <input id="ruaBuscaModal" type="search" autocomplete="off" placeholder="🔎 Digite 2 letras da rua">
       <select id="ruaModal" onchange="calcularTaxaModal()"><option value="">Selecione sua rua</option></select>
       <label>Número</label><input id="numeroModal" type="text" placeholder="Número">
       <div class="nd-complement-highlight">
@@ -5966,7 +5966,7 @@ button{font-family:inherit}
  function renderRecent(){let r=getRecent(),box=q('#ndR7Recent');if(!box||!r)return;if(cart().some(i=>String(i.nome||i.name||'').toUpperCase()===String(r.name).toUpperCase())){box.classList.remove('show');return}box.innerHTML='<span>↩️ Última escolha: <span class="nd-r7-recent-name">'+r.name+'</span></span><button class="nd-r7-recent-btn" type="button">ADICIONAR '+money(r.price)+'</button>';box.querySelector('button').onclick=()=>add(r.name,r.price);box.classList.add('show')}
  function buildRecent(){if(q('#ndR7Recent'))return;let anchor=q('.modern-search')||q('.categoria-menu');if(!anchor)return;let d=document.createElement('div');d.id='ndR7Recent';anchor.parentNode.insertBefore(d,anchor.nextSibling)}
  function observeAdd(){document.addEventListener('click',e=>{let b=e.target.closest('[data-r7-add]');if(b){add(b.dataset.r7Add,Number(b.dataset.r7Price));renderReco();return}let orig=e.target.closest('.produto .btn-add');if(orig){let card=orig.closest('.produto');card?.classList.remove('nd-r7-pulse');void card?.offsetWidth;card?.classList.add('nd-r7-pulse');setTimeout(()=>{renderReco();renderRecent()},250)}})}
- function watchCart(){let last='';setInterval(()=>{let sig=JSON.stringify(cart().map(i=>[i.nome||i.name,i.quantidade,i.preco]));if(sig!==last){last=sig;renderReco();renderRecent()}},700)}
+ function watchCart(){let last='';setInterval(()=>{let sig=JSON.stringify(cart().map(i=>[i.nome||i.name,i.quantidade,i.preco]));if(sig!==last){last=sig;renderReco();renderRecent()}},1800)}
  function init(){buildReco();buildRecent();observeAdd();renderReco();renderRecent();watchCart()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  setTimeout(()=>{buildReco();buildRecent();renderReco();renderRecent()},900);
@@ -6343,7 +6343,7 @@ section.categoria.nd15-target.nd15-highlight{animation:nd15Flash .7s ease}
     window.atualizarCarrinho=function(){const r=original.apply(this,arguments);setTimeout(refresh,0);return r};
     window.__nd16Patched=true;
   }
-  function init(){patch();refresh();setTimeout(refresh,300);setTimeout(refresh,1000);setInterval(()=>{patch();refresh()},1500)}
+  function init(){patch();refresh();setTimeout(refresh,300);setTimeout(refresh,1000);setInterval(()=>{patch();refresh()},3500)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
@@ -6653,7 +6653,7 @@ header .logo{display:none!important}
    setupAutocomplete();patchOpenCart();patchBuildCheckout();keepOnlyBest();ensureMainForms();cartTotalSync();updateBar();bindFinishButton();
    if(!localStorage.getItem('nd17_tipo'))showGate();
    setTimeout(()=>{patchOpenCart();patchBuildCheckout();setupAutocomplete();keepOnlyBest();ensureMainForms();cartTotalSync();bindFinishButton()},500);
-   setInterval(()=>{patchOpenCart();patchBuildCheckout();keepOnlyBest();ensureMainForms();cartTotalSync();bindFinishButton()},1000);
+   setInterval(()=>{patchOpenCart();patchBuildCheckout();keepOnlyBest();ensureMainForms();cartTotalSync();bindFinishButton()},3000);
  }
  document.addEventListener('DOMContentLoaded',()=>{init();$('#nd17GateSave')?.addEventListener('click',()=>saveGate('ENTREGA'));$('#nd17GatePickup')?.addEventListener('click',()=>saveGate('RETIRADA'));});
 })();
@@ -7131,7 +7131,7 @@ function patchAdd(){
 }
 function init(){buildQuickNav();buildBest();buildRatings();renderBest();patchIntroButton();patchAdd();forceSingleCart();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{init();setTimeout(init,500);setTimeout(init,1200)});else{init();setTimeout(init,500);setTimeout(init,1200)}
-setInterval(()=>{forceSingleCart();buildRatings();patchAdd()},1200);
+setInterval(()=>{forceSingleCart();buildRatings();patchAdd()},3500);
 })();
 </script>
 
@@ -9509,7 +9509,7 @@ function buildTopAddress(){
    <button type="button" class="nd26-mode" id="nd26PickupMode">🏪 RETIRADA NA LOJA</button>
   </div>
   <div class="nd26-fields" id="nd26DeliveryFields">
-   <div class="nd26-field-wrap"><input id="ndTopStreet" class="nd26-input" type="search" autocomplete="off" placeholder="🔎 Comece pelo nome da rua (ex.: Bananeiras)" aria-label="Rua"><div id="ndTopStreetList" class="nd26-list"></div></div>
+   <div class="nd26-field-wrap"><input id="ndTopStreet" class="nd26-input" type="search" autocomplete="off" placeholder="🔎 Digite 2 letras da rua (ex.: Bananeiras)" aria-label="Rua"><div id="ndTopStreetList" class="nd26-list"></div></div>
    <input id="ndTopNumber" class="nd26-input" type="text" inputmode="numeric" placeholder="Número" aria-label="Número">
    <div class="nd26-complement-wrap">
     <div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Ajude o entregador a encontrar você: apartamento, bloco, casa dos fundos, condomínio ou referência.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div>
@@ -9979,7 +9979,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- ND BURGS — PRIMEIRA VISITA: DEFINIR ENTREGA OU RETIRADA ANTES DE PEDIR -->
 <style id="nd-first-visit-address-gate">
-#ndFirstVisitGate{position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px}
+#ndFirstVisitGate{position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.96);backdrop-filter:none;display:none;align-items:center;justify-content:center;padding:16px}
 #ndFirstVisitGate.show{display:flex}
 .nd-first-gate-box{width:min(560px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#17181b,#09090b);border:2px solid #e50914;border-radius:24px;padding:22px;box-shadow:0 25px 100px rgba(0,0,0,.8),0 0 35px rgba(229,9,20,.16)}
 .nd-first-kicker{font-size:11px;font-weight:1000;letter-spacing:1.5px;color:#ff646a;text-transform:uppercase}
@@ -10055,7 +10055,7 @@ function build(){
  '<div class="nd-first-title" id="ndFirstTitle">Vamos confirmar seu <strong>ENDEREÇO</strong></div>'+ 
  '<div class="nd-first-sub">1. Escolha sua rua  ·  2. Digite o número  ·  3. Confira o endereço e a taxa antes de salvar. <strong>Se mora em apartamento, condomínio ou casa dos fundos, informe o complemento.</strong></div>'+ 
  '<div class="nd-first-modes"><button type="button" class="nd-first-mode active" id="ndFirstDelivery">🛵 DELIVERY</button><button type="button" class="nd-first-mode" id="ndFirstPickup">🏪 RETIRADA NA LOJA</button></div>'+ 
- '<div class="nd-first-fields" id="ndFirstFields"><input id="ndFirstStreet" type="text" autocomplete="off" placeholder="🔎 Comece pelo nome da rua (ex.: Bananeiras)" aria-label="Rua"><input id="ndFirstNumber" type="text" inputmode="numeric" placeholder="Número" aria-label="Número"><div class="nd-first-complement-wrap"><div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Tem apto, bloco, casa dos fundos, condomínio ou alguma referência? Coloque aqui para o entregador encontrar você.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div><input id="ndFirstComplement" class="nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço"><div class="nd-complement-inline"><strong>Não tem?</strong> Pode deixar em branco.</div></div></div>'+ 
+ '<div class="nd-first-fields" id="ndFirstFields"><input id="ndFirstStreet" type="text" autocomplete="off" placeholder="🔎 Digite 2 letras da rua (ex.: Bananeiras)" aria-label="Rua"><input id="ndFirstNumber" type="text" inputmode="numeric" placeholder="Número" aria-label="Número"><div class="nd-first-complement-wrap"><div class="nd-complement-highlight"><span class="nd-complement-title">📍 COMPLEMENTO DO ENDEREÇO</span><span class="nd-complement-help">Tem apto, bloco, casa dos fundos, condomínio ou alguma referência? Coloque aqui para o entregador encontrar você.</span><span class="nd-complement-example">Ex.: Apto 12, Bloco B, portão preto</span></div><input id="ndFirstComplement" class="nd-complement-input" type="text" autocomplete="address-line2" placeholder="Ex.: Apto 12, Bloco B, casa dos fundos..." aria-label="Complemento do endereço"><div class="nd-complement-inline"><strong>Não tem?</strong> Pode deixar em branco.</div></div></div>'+ 
  '<button type="button" class="nd-first-save" id="ndFirstSave">CONFERIR ENDEREÇO</button>'+ 
  '<div class="nd-first-pickup" id="ndFirstPickupNote">🏪 <strong>Retirada na loja</strong><br>Sem taxa de entrega. Seu endereço não será solicitado.</div>'+ 
  '<div class="nd-first-status" id="ndFirstStatus"></div></div>';
@@ -10112,7 +10112,7 @@ function install(){
   }
  });
 }
-function start(){install();setInterval(install,700)}
+function start(){install();setInterval(install,4000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
@@ -10257,7 +10257,7 @@ function init(){
  if(c.dataset.easyUx==='1')return;c.dataset.easyUx='1';
  const mo=new MutationObserver(function(){decorate()});mo.observe(c,{childList:true,subtree:true});
  c.addEventListener('change',function(){setTimeout(decorate,0)});
- setInterval(decorate,900);
+ setInterval(decorate,2500);
  decorate();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else setTimeout(init,0);
@@ -10975,7 +10975,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .nd-region-option:hover{background:rgba(229,9,20,.13)}
 .nd-region-option small{color:#ffd166;white-space:nowrap}
 #ndFirstStreetListV2{margin-top:7px;position:relative;z-index:10}
-#ndFirstStreetListV2 .nd-region-option{font-size:12px}
+#ndFirstStreetListV2 .nd-region-option{font-size:14px;min-height:44px;align-items:center;padding:12px;touch-action:manipulation}
 #ndFirstVisitGate .nd-first-fields{position:relative}
 @media(max-width:480px){.nd-region-box{padding:21px 16px}.nd-region-title{font-size:20px}}
 </style>
@@ -10993,7 +10993,7 @@ function streets(){
 function fee(s){return Number(taxes()[s]||0)}
 function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function exactStreet(value){var n=norm(value);return streets().find(function(s){return norm(s)===n})||null}
-function matches(value){var n=norm(value);if(!n)return streets();return streets().filter(function(s){return norm(s).includes(n)});}
+function matches(value){var n=norm(value);if(n.length<2)return [];return streets().filter(function(s){return norm(s).includes(n)});}
 
 function ensureMsg(){
  if($('#ndRegionMsg'))return;
@@ -11007,9 +11007,9 @@ function showMsg(){ensureMsg();$('#ndRegionMsg').classList.add('show');setTimeou
 function buildList(input,list){
  if(!input||!list)return;
  var arr=matches(input.value);
- list.innerHTML=arr.slice(0,80).map(function(s){return '<div class="nd-region-option" data-street="'+esc(s)+'"><span>'+esc(s)+'</span><small>'+('R$ '+fee(s).toFixed(2).replace('.',','))+'</small></div>'}).join('');
+ list.innerHTML=arr.slice(0,12).map(function(s){return '<div class="nd-region-option" role="button" tabindex="0" data-street="'+esc(s)+'"><span>'+esc(s)+'</span><small>'+('R$ '+fee(s).toFixed(2).replace('.',','))+'</small></div>'}).join('');
  list.classList.toggle('show',arr.length>0);
- list.querySelectorAll('.nd-region-option').forEach(function(el){el.onclick=function(){input.value=el.dataset.street;input.dataset.valid='1';list.classList.remove('show');}});
+ list.querySelectorAll('.nd-region-option').forEach(function(el){var choose=function(){input.value=el.dataset.street;input.dataset.valid='1';list.classList.remove('show');var target=input.id==='ndFirstStreet'?$('#ndFirstNumber'):input.id==='ndTopStreet'?$('#ndTopNumber'):null;if(target)target.focus();var status=input.id==='ndFirstStreet'?$('#ndFirstStatus'):null;if(status)status.textContent='✓ Rua selecionada: '+el.dataset.street+' • Taxa: R$ '+fee(el.dataset.street).toFixed(2).replace('.',',')+'. Agora digite o número.';};el.onclick=choose;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};});
 }
 function addListToFirstGate(){
  var input=$('#ndFirstStreet');if(!input||input.dataset.ndRegionV2)return;
@@ -11611,12 +11611,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
     try{
-      if(sessionStorage.getItem('ndburgs_cache_reset_20260916')==='1'){
-        sessionStorage.removeItem('ndburgs_cache_reset_20260916');
+      if(sessionStorage.getItem('ndburgs_cache_reset_20261207')==='1'){
+        sessionStorage.removeItem('ndburgs_cache_reset_20261207');
         return;
       }
     }catch(_){}
-    navigator.serviceWorker.register('./sw.js?v=20260916-R47',{scope:'./'}).catch(function(err){console.warn('ND BURGS PWA:',err)});
+    navigator.serviceWorker.register('./sw.js?v=20261207-R48',{scope:'./'}).catch(function(err){console.warn('ND BURGS PWA:',err)});
   },{once:true});
 }
 
@@ -12104,8 +12104,9 @@ else boot();
  function isOpen(){
    const d=new Date(), day=d.getDay(), m=d.getHours()*60+d.getMinutes();
    if(day===1) return false; // segunda fechada
-   if(day===0) return m<30 || m>=1080; // domingo fecha à meia-noite; 00:00–00:29 é continuação do sábado
-   return day>=2 && day<=6 && m>=1080; // terça a sábado, 18:00–00:30
+   if(day===0) return m<30 || m>=1080; // domingo 00:00–00:29 continua o atendimento de sábado
+   if(day===2) return m>=1080; // terça abre às 18h; segunda é fechada
+   return day>=3 && day<=6 && (m<30 || m>=1080); // quarta a sábado: 00:00–00:29 continua a noite anterior
  }
  function nextOpening(){
    const d=new Date(), day=d.getDay(), m=d.getHours()*60+d.getMinutes();
@@ -12151,6 +12152,46 @@ else boot();
  }
  function boot(){patch();update();setInterval(function(){patch();update()},15000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+
+
+<!-- ND BURGS R48: fluxo único de endereço + remoção de formulários antigos da tela principal -->
+<style id="nd-r48-single-address-flow">
+/* Evita que versões antigas do formulário reapareçam ou cubram o site. */
+#nd17Gate,#nd17AddressBar,#ndTopAddress{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#ndFirstVisitGate{backdrop-filter:none!important}
+#ndFirstVisitGate .nd-first-gate-box{box-shadow:0 12px 35px rgba(0,0,0,.55)!important}
+#ndFirstStreetListV2{max-height:190px;overflow:auto;-webkit-overflow-scrolling:touch}
+#ndFirstStreetListV2 .nd-region-option{min-height:46px;display:flex;align-items:center;touch-action:manipulation}
+</style>
+<script id="nd-r48-single-address-flow-js">
+(function(){
+ 'use strict';
+ function $(s){return document.querySelector(s)}
+ function openAddressEditor(){
+   const gate=$('#ndFirstVisitGate');
+   if(!gate){setTimeout(openAddressEditor,150);return}
+   const street=$('#ndFirstStreet'),number=$('#ndFirstNumber'),comp=$('#ndFirstComplement');
+   try{
+     if(street)street.value=localStorage.getItem('nd26_rua')||localStorage.getItem('nd17_rua')||'';
+     if(number)number.value=localStorage.getItem('nd26_numero')||localStorage.getItem('nd17_numero')||'';
+     if(comp)comp.value=localStorage.getItem('nd26_complemento')||localStorage.getItem('nd17_complemento')||'';
+   }catch(e){}
+   gate.classList.add('show');document.body.style.overflow='hidden';
+   setTimeout(()=>{if(street)street.focus()},60);
+ }
+ document.addEventListener('click',function(e){
+   const edit=e.target.closest('#nd26EditTop,#nd26ClearAddress,.nd17-address-edit');
+   if(!edit)return;
+   e.preventDefault();e.stopImmediatePropagation();openAddressEditor();
+ },true);
+ function hideLegacy(){
+   const old=$('#nd17Gate');if(old){old.classList.remove('show');old.style.display='none'}
+   const bar=$('#nd17AddressBar');if(bar){bar.classList.remove('show');bar.style.display='none'}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideLegacy,{once:true});else hideLegacy();
+ setTimeout(hideLegacy,500);setTimeout(hideLegacy,1400);
 })();
 </script>
 
